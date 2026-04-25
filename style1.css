@@ -1,0 +1,391 @@
+:root {
+    --accent-color: #d1bfa7; 
+    --ink-color: #2c2c2c;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Cormorant Garamond', serif;
+    /* ФОН: убедитесь, что файл называется bg.jpg и лежит рядом с index.html */
+    background-image: url('bg.jpg'); 
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: #fdfaf5; /* цвет, если фото не найдено */
+}
+
+/***********ОТСТУПЫ**************/
+/* Расстояние перед заголовками разделов (ПРОГРАММА, ДРЕСС-КОД, КАЛЕНДАРЬ) */
+h3 {
+    margin-top: 50px;    /* Отступ сверху */
+    margin-bottom: 25px; /* Отступ до контента под заголовком */
+    letter-spacing: 2px; /* Немного раздвинем буквы для красоты */
+}
+
+/* Отступ под именами */
+.names {
+    margin-bottom: 40px;
+}
+
+/* Расстояние для блока с датой и адресом */
+.details {
+    margin-bottom: 50px;
+    gap: 20px !important; /* Увеличиваем промежуток между строкой даты и адресом */
+}
+
+/* Отступы для таймлайна (программы дня) */
+.timeline li {
+    margin-bottom: 15px; /* Расстояние между пунктами программы */
+}
+
+/* Расстояние для палитры */
+.color-palette {
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+/***************ОТСТУПЫ*********/
+.main-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 80px 20px;
+    box-sizing: border-box;
+}
+
+.invitation-card {
+    background: rgba(255, 255, 255, 0.75); 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    width: 95%; /* Разрешаем занимать почти всю ширину на мобильных */
+    max-width: 700px; /* Увеличили максимум, чтобы текст не теснился */
+    padding: 60px 40px; /* Немного уменьшили боковые отступы внутри */
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    height: fit-content;
+    margin: 0 auto; /* Центрируем */
+    line-height: 1.8;
+    border-radius: 30px; 
+    outline: 1px solid #d4af37; /* Золотистая или изумрудная рамка */
+    outline-offset: -15px;      /* Сдвиг внутрь */
+}
+.guest-container {
+    margin: 20px 0 30px 0; /* Отступы: сверху 20px, снизу 30px */
+    text-align: center;
+}
+
+.guest-invite {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #63401d; /* Ваш коричневый цвет */
+    margin-bottom: 5px;
+}
+
+.guest-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: #043927; /* Ваш изумрудный цвет */
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+}
+
+/* Необязательно: маленькая линия под именем гостя для торжественности */
+.guest-name::after {
+    content: '';
+    display: block;
+    width: 40%;
+    height: 1px;
+    background: #d3d3d3;
+    margin: 8px auto 0;
+}
+
+.names {
+    overflow: hidden; /* Чтобы текст не вылезал во время анимации */
+    display: block;
+    white-space: nowrap;
+    text-align: center;
+    font-size: clamp(1.8rem, 8vw, 3.5rem); 
+
+}
+
+.write-effect {
+    display: inline-block;
+    white-space: nowrap; /* Чтобы текст не переносился во время анимации */
+    overflow: hidden;
+    border-right: 2px solid transparent; /* Имитация кончика пера (опционально) */
+    
+    /* АНИМАЦИЯ: 
+       step1: проявляем ширину (выписываем)
+       step2: проявляем прозрачность 
+    */
+    animation: 
+        writing 3.5s steps(40, end) forwards,
+        ink-reveal 4s ease-in forwards;
+}
+.map-wrapper {
+    width: 70%;           /* Уменьшаем ширину (можно поставить 60% или 50%, как вам больше нравится) */
+    max-width: 500px;     /* Ограничиваем максимальную ширину для больших экранов */
+    margin: 30px auto;    /* 'auto' по бокам выровняет карту ровно по центру */
+    height: 250px;        /* Уменьшил высоту, чтобы пропорции были красивыми */
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+    line-height: 0;
+}
+
+.map-wrapper iframe {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+
+/* Это заставит сам скрипт Яндекса слушаться размеров контейнера */
+.map-wrapper ymaps {
+    width: 100% !important;
+}
+
+
+
+
+
+/* Анимация "выписывания" слева направо */
+@keyframes writing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* Анимация проявления чернил (от светлого к насыщенному) */
+@keyframes ink-reveal {
+    from { 
+        opacity: 0;
+        filter: blur(5px);
+    }
+    to { 
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+.details {
+    display: flex;
+    flex-direction: column; /* Ставит строки друг под другом */
+    align-items: center;
+    gap: 10px;              /* Расстояние между верхней строкой и адресом */
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    color: #333;
+}
+
+/* Настройка верхней строки */
+.details-top {
+    display: flex;
+    flex-wrap: wrap;        /* Чтобы не ломалось на мобильных */
+    justify-content: center;
+    gap: 10px;              /* Пробел между текстом и точками */
+}
+
+/* Добавляем точки через CSS */
+.details-top span:not(:last-child)::after {
+    content: "•";
+    margin-left: 10px;
+    color: #ccc;
+}
+
+.details-day {
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.details-time {
+    font-style: italic;
+}
+
+/* Настройка адреса */
+.details-location {
+    line-height: 1.4;
+}
+
+.details-location span {
+    font-size: 0.9em;
+    color: #63401d; /* Ваш коричневый цвет */
+}
+
+
+/* ДРЕСС-КОД: ЦВЕТНЫЕ КРУЖКИ */
+.color-palette {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.color-circle {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.black { background-color: #1a1a1a; }
+.grey { background-color: #8e8e8e; }
+.emerald { background-color: #043927; }
+.brown-light { background-color: #63401d; } 
+
+/* КАЛЕНДАРЬ: ВЫДЕЛЯЮЩИЙСЯ КРУЖОК */
+.special-day {
+    color: #000;
+    font-weight: bold;
+}
+
+.special-day::after {
+    content: "";
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    /* Делаем кружок толще и заметнее */
+    border: 2px solid #8a7a66; 
+    background-color: rgba(138, 122, 102, 0.15); /* Легкий фон внутри кружка */
+    border-radius: 50%;
+    z-index: 0;
+    animation: pulse-bold 2s infinite;
+}
+
+@keyframes pulse-bold {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(138, 122, 102, 0.4); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(138, 122, 102, 0); }
+    100% { transform: scale(1); }
+}
+
+/* --- ИСПРАВЛЕННЫЙ БЛОК КАЛЕНДАРЯ --- */
+.calendar-section {
+    margin-top: 40px;
+    padding-bottom: 10px;
+}
+
+.calendar-grid {
+    display: grid !important; /* Принудительно включаем сетку */
+    grid-template-columns: repeat(7, 1fr); /* Создаем 7 колонок */
+    gap: 5px;
+    max-width: 280px;
+    margin: 20px auto;
+    font-size: 0.9rem;
+}
+
+.day-name {
+    font-weight: bold;
+    font-size: 0.7rem;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.calendar-grid div {
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.special-day::after {
+    content: "";
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border: 2px solid #8a7a66; 
+    background-color: rgba(138, 122, 102, 0.15);
+    border-radius: 50%;
+    z-index: -1;
+    animation: pulse-bold 2s infinite;
+}
+
+@keyframes pulse-bold {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+.timeline {
+    list-style: none; /* ЭТО УБЕРЕТ ТОЧКИ */
+    padding: 0;
+    margin: 20px 0;
+}
+.info-container {
+    margin-top: 40px;
+    padding: 0 10%; /* Отступы по бокам, чтобы текст не прилипал к краям карточки */
+    text-align: center;
+    font-family: 'Playfair Display', serif; /* Или ваш основной шрифт */
+    line-height: 1.8;
+    color: #333;
+}
+
+.info-block {
+    margin-bottom: 30px;
+}
+
+.small-text {
+    font-size: 0.9em;
+    color: #63401d; /* Коричневый акцент */
+    margin-top: 10px;
+}
+
+/* Элегантный разделитель */
+.divider {
+    width: 40px;
+    height: 1px;
+    background-color: #d3d3d3;
+    margin: 30px auto;
+}
+
+.gift-block {
+    margin-top: 40px;
+    font-style: italic;
+    font-size: 0.9em;
+    color: #666;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 25px;
+}
+
+strong {
+    color: #043927; /* Изумрудный акцент для времени и даты */
+}
+
+
+/* Чтобы на мобильных устройствах анимация не ломала блок */
+@media (max-width: 600px) {
+    .write-effect {
+        white-space: normal; /* Разрешаем перенос, если имена очень длинные */
+        width: 100%;
+        animation: ink-reveal 4s ease-in forwards; /* На мобильных оставим только красивое проявление */
+    }
+}
+
+
+/* Для телефонов делаем блок еще свободнее */
+@media (max-width: 600px) {
+    .invitation-card {
+        padding: 40px 15px;
+        width: 92%;
+    }
+    .names {
+        font-size: 3rem; /* Фиксированный размер для самых маленьких экранов */
+    }
+}
+/* На случай, если карта будет слишком высокой на телефонах */
+@media (max-width: 480px) {
+    .map-wrapper {
+        height: 300px; 
+    }
+}
+
+
+
+
